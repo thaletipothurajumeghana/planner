@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2027 planner</title>
+<style>
+:root{--bg:#eef2f8;--paper:#fff;--ink:#1b2a5b;--line:#c5d0e6;--mark:#ffe45c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10162b;--paper:#19213d;--ink:#e6ebfa;--line:#38456f;--mark:#6b5b00;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:860px;padding:20px 14px 60px;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,serif}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+h1{font-size:2rem;margin:0}h2{margin:0 0 10px;font-size:1.25rem}h3{margin:16px 0 4px;font-size:1rem}
+#total{background:var(--mark);padding:2px 10px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);padding:5px 12px;cursor:pointer}
+nav button[aria-current=true]{background:var(--paper);border-bottom-color:var(--paper);font-weight:bold}
+main{background:var(--paper);border:1px solid var(--line);padding:18px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--ink)}
+input[type=text],textarea,input[type=date]{background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 2px;width:100%;min-width:0}
+input[type=date]{width:auto}
+input:checked+input[type=text]{background:var(--mark)}
+textarea{border:1px solid var(--line);min-height:120px}
+.move{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:center}td:first-child{text-align:left;min-width:150px}
+footer{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe3f1;--bg2:#e2dcff;--paper:#fff;--ink:#3b2063;--line:#e5c9f5;--mark:#d4ff6b;--pop:#ff5fa8}
+@media(prefers-color-scheme:dark){:root{--bg:#2a1240;--bg2:#141a45;--paper:#2b2150;--ink:#fbeaff;--line:#5b4390;--mark:#4d6b00;color-scheme:dark}}
+body{font-family:Fredoka,"Comic Sans MS",system-ui,sans-serif;background:linear-gradient(135deg,var(--bg),var(--bg2)) fixed;min-height:100vh}
+main{border:3px solid var(--line);border-radius:28px;margin-top:10px;animation:pop .35s}
+nav button,button{border:2px solid var(--line);border-radius:99px;background:var(--paper);transition:transform .15s}
+button:hover{transform:scale(1.08) rotate(-2deg)}
+nav button[aria-current=true]{background:var(--pop);border-color:var(--pop);color:#2b0a3d}
+#total{border-radius:99px;display:inline-block}
+input[type=checkbox]{accent-color:var(--pop)}
+input[type=checkbox]:checked{animation:boing .4s}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:16px}
+.cal button{border-radius:14px;padding:4px 0;min-height:52px;font-size:.95rem}
+.cal button small{display:block;font-size:.7rem;min-height:1.1em}
+.cal button[aria-pressed=true]{background:var(--mark);border-color:var(--pop)}
+.cal em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.65rem;font-style:normal;line-height:1.2;padding:0 2px}
+.bit{position:fixed;pointer-events:none;animation:fly .8s ease-out forwards;z-index:9}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+@keyframes boing{50%{transform:scale(1.6) rotate(12deg)}}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf3fa;--bg2:#f1eefc;--paper:#fffafd;--line:#f1d3e6;--ink:#3d3552;--pop:#f3a6cd;--mark:#fde3f0}
+@media(prefers-color-scheme:dark){:root{--bg:#211c2e;--bg2:#1c2033;--paper:#2a2439;--line:#54436a;--ink:#f6eefb;--pop:#c96a9d;--mark:#59324b}}
+body{max-width:1100px;font:14px/1.5 Poppins,system-ui,sans-serif}
+h1{font:italic 2.4rem 'DM Serif Display',Georgia,serif;color:#4c9a82;width:100%;text-align:center}
+main{border-width:1px;border-radius:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px;text-align:center}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-bottom:10px}
+.card b{display:block;background:var(--mark);padding:5px;margin-bottom:10px}
+.ring{width:82px;height:82px;border-radius:50%;margin:auto;display:grid;place-items:center;background:radial-gradient(var(--paper) 54%,#0000 56%),conic-gradient(var(--w) calc(var(--v)*1%),var(--line) 0)}
+.face{font-size:3.2rem;line-height:82px}
+.chart{display:flex;gap:2px;align-items:end;text-align:center;margin-bottom:14px}
+.chart span{flex:1;min-width:0;font-size:.6rem}
+.chart i{display:block;background:var(--w);border-radius:4px 4px 0 0}
+.grid td,.grid th{padding:3px 2px;font-size:.7rem;background:color-mix(in srgb,var(--w,transparent) 16%,var(--paper))}
+.grid td:first-child{position:sticky;left:0;min-width:130px;background:var(--paper)}
+.grid input[type=checkbox]{width:16px;height:16px;accent-color:var(--w)}
+</style>
+<style>
+input[type=checkbox]{accent-color:var(--pop)}
+footer[hidden]{display:none}
+</style>
+<style>
+:root{--bg:#bad797;--bg2:#bad797;--paper:#f4f8ea;--line:#9fbd7b;--ink:#670626;--pop:#670626;--mark:#bad797;color-scheme:light}
+h1,h2{color:#670626;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400}
+nav button[aria-current=true]{background:#670626;border-color:#670626;color:#bad797}
+.card b,#total{background:#670626;color:#bad797}
+input[type=checkbox]{accent-color:#670626}
+.tasks{margin:12px 0}
+</style>
+<style>
+.yay{position:fixed;top:38%;left:0;right:0;text-align:center;font-size:7rem;pointer-events:none;z-index:20;animation:yay 1.1s ease-out forwards}
+@keyframes yay{0%{transform:scale(0)}30%{transform:scale(1.3) rotate(-10deg)}70%{transform:scale(1);opacity:1}100%{transform:translateY(-80px);opacity:0}}
+</style>
+</head>
+<body>
+<header><h1>🌱 🌿 my 2027 habit garden 🌲 🌳</h1><span id="total"></span></header>
+<nav id="nav"></nav>
+<main id="page"></main>
+<footer><button id="save">Save a backup</button><button id="load">Restore a backup</button><input type="file" id="file" accept=".json" hidden></footer>
+<script>
+const KEY='planner2027';
+let D={days:{},habits:[{id:1,t:'Drink water'},{id:2,t:'Exercise'},{id:3,t:'Read'}],done:{},goals:[]};
+let ok=true;
+try{const s=localStorage.getItem(KEY);if(s)D=JSON.parse(s)}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){ok=false}count();marks()};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>new Date(s+'T12:00');
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const clamp=s=>s<'2027-01-01'?'2027-01-01':s>'2027-12-31'?'2027-12-31':s;
+const fmt=(s,o)=>parse(s).toLocaleDateString('en-GB',o);
+let date=clamp(iso(new Date())),tab='Calendar';
+const week=()=>{const m=add(date,-((parse(date).getDay()+6)%7));return [0,1,2,3,4,5,6].map(i=>add(m,i))};
+const day=k=>D.days[k]||(D.days[k]={rows:[],n:''});
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function box(checked,change,label){return el('input',{type:'checkbox',checked:!!checked,ariaLabel:label||'Done',onchange:e=>{change(e.target.checked);save();if(e.target.checked)party(e.target)}})}
+function party(at){const r=at.getBoundingClientRect();
+  for(let i=0;i<12;i++){const b=el('span',{className:'bit',textContent:['✨','💖','🌸','⭐'][i%4]});
+    b.style.cssText=`left:${r.left}px;top:${r.top}px;--x:${Math.random()*160-80}px;--y:${Math.random()*160-110}px`;
+    document.body.append(b);setTimeout(()=>b.remove(),800)}}
+function cheer(){const e=el('div',{className:'yay',textContent:['🥳','🤩','💃','🙌','😎','🍒','🍵'][Math.floor(Math.random()*7)]});
+  document.body.append(e);setTimeout(()=>e.remove(),1100)}
+function line(list,i){
+  const get=()=>list[i]||(list[i]={t:'',d:false});
+  return el('div',{className:'row'},box(list[i]?.d,v=>{get().d=v;if(v)cheer()}),
+    el('input',{type:'text',value:list[i]?.t||'',ariaLabel:'Item '+(i+1),oninput:e=>{get().t=e.target.value;save()}}));
+}
+const lines=(list,n)=>Array.from({length:Math.max(n,list.length)},(_,i)=>line(list,i));
+function mover(step){
+  const go=d=>{date=clamp(d);draw()};
+  return el('div',{className:'move'},
+    el('button',{textContent:'Previous',onclick:()=>go(add(date,-step))}),
+    el('input',{type:'date',value:date,min:'2027-01-01',max:'2027-12-31',ariaLabel:'Date',onchange:e=>e.target.value&&go(e.target.value)}),
+    el('button',{textContent:'Next',onclick:()=>go(add(date,step))}));
+}
+let shownMonth;
+function marks(){document.querySelectorAll('.dash').forEach(dash);document.querySelectorAll('[data-day]').forEach(b=>{const r=(D.days[b.dataset.day]?.rows||[]).filter(x=>x&&(x.t||x.d)),n=r.filter(x=>x.d).length;
+  b.querySelector('small').textContent=!r.length?'':r.length>=5?'😤':'😌'})}
+const COL=['#670626','#6f9447','#8e2c49','#4f7330','#a94f69'];
+const tint=(e,i)=>{e.style.setProperty('--w',COL[Math.floor(i/7)]);return e};
+const monthKeys=m=>Array.from({length:new Date(2027,m+1,0).getDate()},(_,i)=>add(iso(new Date(2027,m,1,12)),i));
+function dash(box){
+  const keys=monthKeys(+date.slice(5,7)-1),year=Array.from({length:365},(_,i)=>add('2027-01-01',i));
+  const card=(title,...kids)=>el('div',{className:'card'},el('b',{textContent:title}),...kids);
+  const ring=(title,text,c)=>{const v=parseInt(text)||0,r=el('div',{className:'ring',textContent:v+'%'});r.style.cssText=`--v:${v};--w:${c}`;return card(title,r,el('div',{textContent:text}))};
+  const bars=keys.map((k,i)=>{const v=D.habits.length?D.habits.filter(h=>D.done[k+'|'+h.id]).length/D.habits.length:0;
+    const bar=el('i');bar.style.height=(3+v*90)+'px';
+    return tint(el('span',{title:fmt(k,{day:'numeric',month:'short'})+': '+Math.round(v*100)+'%'},bar,String(i+1),el('div',{textContent:!v?'·':v<.4?'🌱':v<.75?'🌿':'🌲'})),i)});
+  box.replaceChildren(el('div',{className:'cards'},
+    ring('This week',score(week().filter(k=>k===clamp(k))),'#670626'),ring('This month',score(keys),'#670626'),ring('This year',score(year,true),'#670626')),
+    el('div',{className:'chart'},...bars));
+}
+const pages={
+Calendar(p){
+  const m=+date.slice(5,7)-1,first=iso(new Date(2027,m,1,12));
+  const go=n=>{date=iso(new Date(2027,n,1,12));draw()};
+  p.append(el('div',{className:'move'},el('button',{textContent:'◀',ariaLabel:'Previous month',disabled:m===0,onclick:()=>go(m-1)}),
+    el('h2',{textContent:fmt(first,{month:'long'})+' 2027'}),el('button',{textContent:'▶',ariaLabel:'Next month',disabled:m===11,onclick:()=>go(m+1)})));
+  const g=el('div',{className:'cal'},...['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>el('b',{textContent:x})));
+  for(let i=0;i<(parse(first).getDay()+6)%7;i++)g.append(el('span'));
+  for(let i=1;i<=new Date(2027,m+1,0).getDate();i++){
+    const k=add(first,i-1),b=el('button',{ariaPressed:String(k===date),ariaLabel:fmt(k,{day:'numeric',month:'long'}),onclick:()=>{date=k;tab='Day';draw()}},String(i),el('em',{textContent:D.days[k]?.imp||''}),el('small'));
+    b.dataset.day=k;g.append(b)}
+  p.append(g);
+},
+Day(p){
+  const d=day(date);
+  p.append(el('button',{textContent:'◀ Back to calendar',onclick:()=>{tab='Calendar';draw()}}),el('h2',{textContent:fmt(date,{weekday:'long',day:'numeric',month:'long'})}),el('h3',{textContent:'⭐ Important'}),
+    el('textarea',{value:d.imp||'',ariaLabel:'Important thing for this date',placeholder:'Birthday, exam, deadline…',style:'min-height:70px;border:3px solid var(--pop);border-radius:16px;padding:10px',oninput:e=>{d.imp=e.target.value;save()}}),
+    el('h3',{textContent:'💌 To do'}),...lines(d.rows,8));
+},
+Habits(p){
+  const m=+date.slice(5,7)-1,keys=monthKeys(m);
+  const go=n=>{date=iso(new Date(2027,n,1,12));draw()};
+  const t=el('table',{className:'grid'},el('tr',{},el('th',{textContent:'Habit'}),...keys.map((k,i)=>tint(el('th',{textContent:fmt(k,{weekday:'narrow'})+' '+(i+1)}),i))));
+  D.habits.forEach(h=>t.append(el('tr',{},
+    el('td',{},el('div',{className:'row'},el('input',{type:'text',value:h.t,ariaLabel:'Habit name',oninput:e=>{h.t=e.target.value;save()}}),
+      el('button',{textContent:'×',ariaLabel:'Remove habit',onclick:()=>{
+        if(!window.confirm('Remove this habit and its ticks?'))return;
+        D.habits=D.habits.filter(x=>x!==h);Object.keys(D.done).forEach(k=>k.endsWith('|'+h.id)&&delete D.done[k]);save();draw()}}))),
+    ...keys.map((k,i)=>tint(el('td',{},box(D.done[k+'|'+h.id],v=>v?D.done[k+'|'+h.id]=1:delete D.done[k+'|'+h.id],h.t+' '+k)),i)))));
+  p.append(el('div',{className:'move'},el('button',{textContent:'◀',ariaLabel:'Previous month',disabled:m===0,onclick:()=>go(m-1)}),
+    el('h2',{textContent:fmt(keys[0],{month:'long'})+' habits'}),el('button',{textContent:'▶',ariaLabel:'Next month',disabled:m===11,onclick:()=>go(m+1)})),
+    el('div',{className:'scroll'},t),el('p',{},el('button',{textContent:'+ Add habit',onclick:()=>{D.habits.push({id:Date.now(),t:''});save();draw()}})));
+},
+Goals(p){
+  p.append(el('h2',{textContent:'My goals for 2027'}));
+  [['✈️','Travel'],['💼','Professional'],['🫶','Personal'],['🧘','Health and well-being'],['🎨','Creative']].forEach(([icon,c])=>{
+    const mine=D.goals.filter(g=>g&&(g.c||'Personal')===c);
+    while(mine.length<3){const g={t:'',d:false,c};D.goals.push(g);mine.push(g)}
+    p.append(el('h3',{textContent:icon+' '+c}),...mine.map((g,i)=>line(mine,i)),
+      el('button',{textContent:'Add goal',onclick:()=>{D.goals.push({t:'',d:false,c});save();draw()}}));
+  });
+},
+Count(p){
+  const c=counts(),y=date.slice(0,4),m=+date.slice(5,7)-1;
+  const all=Array.from({length:365},(_,i)=>add(y+'-01-01',i));
+  const month=i=>all.filter(k=>+k.slice(5,7)-1===i);
+  p.append(mover(7),el('h2',{textContent:c.all+' boxes ticked, slay 💅'}),
+    el('div',{className:'dash'}),
+    el('h2',{textContent:'Tasks listed and ticked'}),
+    el('table',{className:'tasks'},el('tr',{},...['Period','Listed','Ticked','Left'].map(x=>el('th',{textContent:x}))),
+      ...[['This week',week().filter(k=>k===clamp(k))],[fmt(date,{month:'long'}),month(m)],['Year 2027',all]].map(([n,keys])=>{const x=taskCount(keys);
+        return el('tr',{},...[n,x.listed,x.ticked,x.listed-x.ticked].map(v=>el('td',{textContent:v})))})),
+    el('p',{textContent:`Tasks: ${c.tasks}. Habits: ${c.habits}. Goals: ${c.goals}.`}));
+  const t=el('table',{},el('tr',{},...['Month','Tasks listed','Tasks ticked','All ticks','Score'].map(x=>el('th',{textContent:x}))));
+  c.months.forEach((n,i)=>t.append(el('tr',{},el('td',{textContent:new Date(2027,i).toLocaleDateString('en-GB',{month:'long'})}),el('td',{textContent:taskCount(month(i)).listed}),el('td',{textContent:taskCount(month(i)).ticked}),el('td',{textContent:n}),el('td',{textContent:score(month(i))}))));
+  p.append(el('div',{className:'scroll'},t),el('p',{textContent:'Score = ticked boxes out of the tasks and habits for days up to today (plus any later day you have ticked). The year score includes goals.'}));
+}};
+function taskCount(keys){let listed=0,ticked=0;keys.forEach(k=>(D.days[k]?.rows||[]).forEach(r=>{if(r&&(r.t.trim()||r.d)){listed++;if(r.d)ticked++}}));return{listed,ticked}}
+function score(keys,goals){
+  const today=iso(new Date());let done=0,total=0;
+  for(const k of keys){
+    const r=(D.days[k]?.rows||[]).filter(x=>x&&(x.t||x.d)),td=r.filter(x=>x.d).length,hd=D.habits.filter(h=>D.done[k+'|'+h.id]).length;
+    if(k>today&&!td&&!hd)continue;
+    done+=td+hd;total+=r.length+D.habits.length}
+  if(goals){const g=D.goals.filter(x=>x&&(x.t||x.d));total+=g.length;done+=g.filter(x=>x.d).length}
+  return total?Math.round(done/total*100)+'% ('+done+'/'+total+')':'no score yet';
+}
+function counts(){
+  const months=Array(12).fill(0);let tasks=0,habits=0;
+  for(const [k,d] of Object.entries(D.days))d.rows.forEach(r=>{if(r&&r.d){tasks++;months[+k.slice(5,7)-1]++}});
+  Object.keys(D.done).forEach(k=>{habits++;months[+k.slice(5,7)-1]++});
+  const goals=D.goals.filter(g=>g&&g.d).length;
+  return{tasks,habits,goals,months,all:tasks+habits+goals};
+}
+function count(){document.getElementById('total').textContent=counts().all+' ticked'+(ok?'':' (not saving, use backup)')}
+function draw(){
+  const nav=document.getElementById('nav');
+  nav.replaceChildren(...Object.keys(pages).filter(n=>n!=='Day').map(n=>el('button',{textContent:{Calendar:'🗓️',Day:'🌞',Habits:'🌱',Goals:'🎯',Count:'🏆'}[n]+' '+n,ariaCurrent:String(n===tab||(n==='Calendar'&&tab==='Day')),onclick:()=>{tab=n;draw()}})));
+  const p=document.getElementById('page');p.replaceChildren();document.querySelector('footer').hidden=tab==='Calendar';pages[tab](p);count();marks();
+}
+const file=document.getElementById('file');
+document.getElementById('save').onclick=()=>{el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'})),download:'planner-2027-backup.json'}).click()};
+document.getElementById('load').onclick=()=>file.click();
+file.onchange=async()=>{try{const x=JSON.parse(await file.files[0].text());if(!x.days||!x.habits||!x.done||!x.goals)throw 0;D=x;save();draw()}catch(e){window.alert('That file is not a planner backup.')}file.value=''};
+draw();
+</script>
+</body>
+</html>
